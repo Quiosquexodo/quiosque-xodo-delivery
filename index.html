@@ -6,49 +6,84 @@
 <meta name="theme-color" content="#6b351f">
 <title>Quiosque Xodó Delivery</title>
 <style>
-:root{--brown:#6b351f;--orange:#e87924;--cream:#fff7ed;--ink:#302018}
+:root{--brown:#6b351f;--orange:#e87924;--cream:#fff7ed;--ink:#302018;--muted:#80695c;--line:#ead8ca;--green:#16843b}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--brown);color:white;padding:24px 18px 20px;text-align:center}
-.logo{font-weight:900;letter-spacing:2px;font-size:25px}.tag{font-size:12px;letter-spacing:2px;color:#ffd1a6;margin-top:4px}
-main{max-width:720px;margin:auto;padding:18px}.intro{margin:4px 0 18px}.intro h1{font-size:22px;margin:0 0 5px}.intro p{margin:0;color:#70594d}
-.item{display:flex;gap:14px;background:white;border:1px solid #f0dfd2;border-radius:16px;padding:14px;margin:12px 0;align-items:center}
-.pic{width:92px;height:92px;flex:none;border-radius:12px;background:linear-gradient(135deg,#f4c28e,#a95b2c);display:grid;place-items:center;font-size:38px}
-.info{flex:1;min-width:0}.info h2{font-size:17px;margin:0 0 5px}.info p{font-size:13px;color:#765e50;margin:0 0 8px}.price{font-weight:800;color:var(--brown)}
-button{border:0;border-radius:10px;background:var(--orange);color:white;font-weight:750;padding:10px 14px;font-size:14px}
-.cart{background:#fff;border:1px solid #ead4c4;border-radius:16px;padding:16px;margin:20px 0}.cart h2{margin:0 0 10px;font-size:19px}.cartline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f2e7df}.muted{color:#80695c;font-size:13px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:850;margin:12px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button.secondary{background:#ead8ca;color:var(--brown)}
-footer{text-align:center;color:#80695c;font-size:12px;padding:10px 18px 28px}
-#empty{color:#80695c;font-size:14px}
+header{background:var(--brown);color:white;padding:17px 16px 14px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.logo{font-weight:950;letter-spacing:2px;font-size:24px}.tag{font-size:12px;letter-spacing:2px;color:#ffd1a6;margin-top:3px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav button{background:#ffffff20;border:1px solid #ffffff55;padding:8px 12px}
+main{max-width:760px;margin:auto;padding:16px}.intro{margin:6px 0 16px}.intro h1{font-size:23px;margin:0 0 4px}.intro p{margin:0;color:#70594d}
+.banner{background:linear-gradient(120deg,#8b421e,#e87924);color:white;border-radius:16px;padding:15px;margin:12px 0 18px}.banner b{font-size:19px}.banner small{display:block;margin-top:4px}
+.item{display:flex;gap:12px;background:white;border:1px solid #f0dfd2;border-radius:17px;padding:12px;margin:12px 0;align-items:center;box-shadow:0 2px 8px #6b351f0a}
+.pic{width:84px;height:84px;flex:none;border-radius:13px;background:linear-gradient(135deg,#f4c28e,#a95b2c);display:grid;place-items:center;font-size:37px}
+.info{flex:1;min-width:0}.info h2{font-size:16px;margin:0 0 4px}.info p{font-size:13px;color:#765e50;margin:0 0 6px}.price{font-weight:850;color:var(--brown)}
+button{border:0;border-radius:10px;background:var(--orange);color:white;font-weight:750;padding:10px 13px;font-size:14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#ead8ca;color:var(--brown)}.green{background:var(--green)}
+.cart,.panel,.checkout{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin:18px 0}
+.cart h2,.panel h2,.checkout h2{margin:0 0 10px;font-size:20px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f2e7df}
+.qty{display:flex;align-items:center;gap:7px}.qty button{padding:4px 9px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin:13px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d9c5b6;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:72px}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice label{font-weight:500;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:4px 0}
+.hidden{display:none!important}.notice{padding:11px;border-radius:10px;background:#fff3df;color:#74451e;font-size:13px;margin:12px 0}
+.adminrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;gap:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 30px}
+@media(max-width:420px){.item{gap:9px;padding:10px}.pic{width:72px;height:72px;font-size:32px}.item>button{padding:9px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="logo">QUIOSQUE XODÓ</div><div class="tag">PRAZER DE COMER BEM</div></header>
+<header><div class="logo">QUIOSQUE XODÓ</div><div class="tag">PRAZER DE COMER BEM</div>
+<nav><button onclick="show('menuArea')">Cardápio</button><button onclick="show('checkoutArea')">Finalizar</button><button onclick="show('adminArea')">Painel de teste</button></nav></header>
 <main>
-<section class="intro"><h1>Cardápio</h1><p>Escolha seu prato e adicione ao pedido.</p></section>
+<section id="menuArea">
+<div class="intro"><h1>Cardápio</h1><p>Escolha seu prato e adicione ao pedido.</p></div>
+<div class="banner"><b>🍽️ Prato do Dia</b><small>Uma delícia especial para você!</small></div>
 <div id="menu"></div>
-<section class="cart">
-<h2>Seu pedido</h2><div id="cart"><div id="empty">Seu carrinho está vazio.</div></div>
+<section class="cart"><h2>Seu pedido</h2><div id="cart"><div class="muted">Seu carrinho está vazio.</div></div>
 <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
-<div class="actions"><button onclick="alert('Esta é uma prévia. O envio de pedidos será ativado quando o aplicativo estiver conectado ao sistema.')">Continuar pedido</button><button class="secondary" onclick="clearCart()">Limpar</button></div>
-<p class="muted">Prévia de teste: ainda não envia pedidos nem recebe pagamentos.</p>
+<div class="actions"><button onclick="show('checkoutArea')">Continuar pedido</button><button class="secondary" onclick="clearCart()">Limpar</button></div>
+</section></section>
+<section id="checkoutArea" class="checkout hidden">
+<h2>Finalizar pedido</h2><p class="muted">Escolha como deseja receber seu pedido.</p>
+<label for="kind">Tipo de pedido</label><select id="kind" onchange="kindChanged()"><option value="">Selecione</option><option value="mesa">Consumir na mesa</option><option value="delivery">Delivery</option></select>
+<div id="tableFields" class="hidden"><label for="tableNo">Número da mesa</label><select id="tableNo"><option value="">Selecione a mesa</option><script>for(let i=1;i<=30;i++)document.write(`<option>${i}</option>`)</script></select></div>
+<div id="deliveryFields" class="hidden"><label for="customer">Nome</label><input id="customer" placeholder="Seu nome"><label for="phone">Telefone</label><input id="phone" placeholder="(11) 99999-9999"><label for="address">Endereço completo</label><textarea id="address" placeholder="Rua, número, bairro e complemento"></textarea><p class="muted">A taxa e a cobertura de entrega precisam ser configuradas antes de aceitar pedidos reais.</p></div>
+<label for="payment">Forma de pagamento</label><select id="payment"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select>
+<label for="notes">Observações do pedido</label><textarea id="notes" placeholder="Alguma observação?"></textarea>
+<div class="total"><span>Total</span><span id="checkoutTotal">R$ 0,00</span></div>
+<div class="notice">Protótipo de demonstração: este arquivo ainda não envia pedidos para o restaurante nem processa pagamentos. Os testes ficam salvos somente neste aparelho.</div>
+<div class="actions"><button class="green" onclick="placeDemoOrder()">Confirmar pedido de teste</button><button class="secondary" onclick="show('menuArea')">Voltar ao cardápio</button></div>
+<div id="confirmation"></div>
+</section>
+<section id="adminArea" class="panel hidden"><h2>Painel administrativo — demonstração</h2>
+<p class="muted">Ative ou desative pratos apenas nesta prévia. A alteração fica salva neste aparelho.</p><div id="availability"></div>
+<h2 style="margin-top:20px">Pedidos de teste</h2><div id="orders"><p class="muted">Nenhum pedido de teste registrado.</p></div>
+<div class="notice">Este painel não é protegido por login e não recebe pedidos de outros celulares. Não use como painel operacional.</div>
 </section>
 </main>
 <footer>Quiosque Xodó Delivery · São Paulo - SP</footer>
 <script>
 const products=[
- {id:1,name:'Picadinho de carne com legumes',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍲'},
- {id:2,name:'Frango ao molho tradicional',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍗'},
- {id:3,name:'Estrogonofe de frango tradicional',desc:'Acompanha arroz e batata palha. Sem feijão.',price:20,emoji:'🥘'}
+{id:1,name:'Picadinho de carne com legumes',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍲'},
+{id:2,name:'Frango ao molho tradicional',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍗'},
+{id:3,name:'Estrogonofe de frango tradicional',desc:'Acompanha arroz e batata palha. Sem feijão.',price:20,emoji:'🥘'}
 ];
-const quantities={};
+const quantities={};let disabled=JSON.parse(localStorage.getItem('qx_disabled')||'[]');
+let orders=JSON.parse(localStorage.getItem('qx_demo_orders')||'[]');
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-document.getElementById('menu').innerHTML=products.map(p=>`<article class="item"><div class="pic">${p.emoji}</div><div class="info"><h2>${p.name}</h2><p>${p.desc}</p><div class="price">${brl(p.price)}</div></div><button onclick="add(${p.id})">Adicionar</button></article>`).join('');
+function renderMenu(){document.getElementById('menu').innerHTML=products.map(p=>`<article class="item"><div class="pic">${p.emoji}</div><div class="info"><h2>${p.name}</h2><p>${p.desc}</p><div class="price">${brl(p.price)}</div></div><button ${disabled.includes(p.id)?'disabled':''} onclick="add(${p.id})">${disabled.includes(p.id)?'Indisponível':'Adicionar'}</button></article>`).join('')}
 function add(id){quantities[id]=(quantities[id]||0)+1;renderCart()}
 function clearCart(){Object.keys(quantities).forEach(k=>delete quantities[k]);renderCart()}
-function renderCart(){
- const chosen=products.filter(p=>quantities[p.id]);
- document.getElementById('cart').innerHTML=chosen.length?chosen.map(p=>`<div class="cartline"><span>${quantities[p.id]} × ${p.name}</span><strong>${brl(quantities[p.id]*p.price)}</strong></div>`).join(''):'<div id="empty">Seu carrinho está vazio.</div>';
- document.getElementById('total').textContent=brl(chosen.reduce((s,p)=>s+quantities[p.id]*p.price,0));
-}
+function renderCart(){const chosen=products.filter(p=>quantities[p.id]);document.getElementById('cart').innerHTML=chosen.length?chosen.map(p=>`<div class="cartline"><span>${quantities[p.id]} × ${p.name}</span><span class="qty"><strong>${brl(quantities[p.id]*p.price)}</strong><button class="secondary" onclick="changeQty(${p.id},-1)">−</button><button onclick="changeQty(${p.id},1)">+</button></span></div>`).join(''):'<div class="muted">Seu carrinho está vazio.</div>';const total=chosen.reduce((s,p)=>s+quantities[p.id]*p.price,0);document.getElementById('total').textContent=brl(total);document.getElementById('checkoutTotal').textContent=brl(total)}
+function changeQty(id,d){quantities[id]=Math.max(0,(quantities[id]||0)+d);if(!quantities[id])delete quantities[id];renderCart()}
+function show(id){['menuArea','checkoutArea','adminArea'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='adminArea')renderAdmin();window.scrollTo(0,0)}
+function kindChanged(){let k=document.getElementById('kind').value;document.getElementById('tableFields').classList.toggle('hidden',k!=='mesa');document.getElementById('deliveryFields').classList.toggle('hidden',k!=='delivery')}
+function placeDemoOrder(){let chosen=products.filter(p=>quantities[p.id]);if(!chosen.length){alert('Adicione pelo menos um prato ao pedido.');return}let kind=document.getElementById('kind').value;if(!kind){alert('Selecione mesa ou delivery.');return}if(kind==='mesa'&&!document.getElementById('tableNo').value){alert('Informe o número da mesa.');return}if(kind==='delivery'&&(!document.getElementById('customer').value.trim()||!document.getElementById('phone').value.trim()||!document.getElementById('address').value.trim())){alert('Preencha nome, telefone e endereço.');return}if(!document.getElementById('payment').value){alert('Selecione a forma de pagamento.');return}
+let order={id:Date.now(),kind,table:document.getElementById('tableNo').value,customer:document.getElementById('customer').value,phone:document.getElementById('phone').value,address:document.getElementById('address').value,payment:document.getElementById('payment').value,notes:document.getElementById('notes').value,items:chosen.map(p=>({name:p.name,qty:quantities[p.id],price:p.price})),total:chosen.reduce((s,p)=>s+quantities[p.id]*p.price,0),created:new Date().toLocaleString('pt-BR')};orders.unshift(order);localStorage.setItem('qx_demo_orders',JSON.stringify(orders));document.getElementById('confirmation').innerHTML='<p class="notice">Pedido de teste registrado somente neste aparelho. Ainda não foi enviado ao restaurante.</p>';clearCart();renderAdmin()}
+function renderAdmin(){document.getElementById('availability').innerHTML=products.map(p=>`<div class="adminrow"><span>${p.name}</span><button class="${disabled.includes(p.id)?'secondary':'green'}" onclick="toggleProduct(${p.id})">${disabled.includes(p.id)?'Indisponível':'Disponível'}</button></div>`).join('');document.getElementById('orders').innerHTML=orders.length?orders.map(o=>`<div class="cartline"><span><b>#${o.id.toString().slice(-5)} · ${o.kind==='mesa'?'Mesa '+o.table:'Delivery'}</b><br><small>${o.created} · ${o.payment}</small><br>${o.items.map(i=>`${i.qty}× ${i.name}`).join('<br>')}</span><b>${brl(o.total)}</b></div>`).join(''):'<p class="muted">Nenhum pedido de teste registrado.</p>'}
+function toggleProduct(id){disabled=disabled.includes(id)?disabled.filter(x=>x!==id):[...disabled,id];localStorage.setItem('qx_disabled',JSON.stringify(disabled));renderMenu();renderAdmin()}
+renderMenu();renderCart();
+const tableFromUrl=new URLSearchParams(location.search).get('mesa');if(tableFromUrl){show('checkoutArea');document.getElementById('kind').value='mesa';kindChanged();document.getElementById('tableNo').value=tableFromUrl}
 </script>
 </body></html>
