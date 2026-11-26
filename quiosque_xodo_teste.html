@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6b351f">
+<title>Quiosque Xodó Delivery</title>
+<style>
+:root{--brown:#6b351f;--orange:#e87924;--cream:#fff7ed;--ink:#302018}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--brown);color:white;padding:24px 18px 20px;text-align:center}
+.logo{font-weight:900;letter-spacing:2px;font-size:25px}.tag{font-size:12px;letter-spacing:2px;color:#ffd1a6;margin-top:4px}
+main{max-width:720px;margin:auto;padding:18px}.intro{margin:4px 0 18px}.intro h1{font-size:22px;margin:0 0 5px}.intro p{margin:0;color:#70594d}
+.item{display:flex;gap:14px;background:white;border:1px solid #f0dfd2;border-radius:16px;padding:14px;margin:12px 0;align-items:center}
+.pic{width:92px;height:92px;flex:none;border-radius:12px;background:linear-gradient(135deg,#f4c28e,#a95b2c);display:grid;place-items:center;font-size:38px}
+.info{flex:1;min-width:0}.info h2{font-size:17px;margin:0 0 5px}.info p{font-size:13px;color:#765e50;margin:0 0 8px}.price{font-weight:800;color:var(--brown)}
+button{border:0;border-radius:10px;background:var(--orange);color:white;font-weight:750;padding:10px 14px;font-size:14px}
+.cart{background:#fff;border:1px solid #ead4c4;border-radius:16px;padding:16px;margin:20px 0}.cart h2{margin:0 0 10px;font-size:19px}.cartline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f2e7df}.muted{color:#80695c;font-size:13px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:850;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button.secondary{background:#ead8ca;color:var(--brown)}
+footer{text-align:center;color:#80695c;font-size:12px;padding:10px 18px 28px}
+#empty{color:#80695c;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo">QUIOSQUE XODÓ</div><div class="tag">PRAZER DE COMER BEM</div></header>
+<main>
+<section class="intro"><h1>Cardápio</h1><p>Escolha seu prato e adicione ao pedido.</p></section>
+<div id="menu"></div>
+<section class="cart">
+<h2>Seu pedido</h2><div id="cart"><div id="empty">Seu carrinho está vazio.</div></div>
+<div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+<div class="actions"><button onclick="alert('Esta é uma prévia. O envio de pedidos será ativado quando o aplicativo estiver conectado ao sistema.')">Continuar pedido</button><button class="secondary" onclick="clearCart()">Limpar</button></div>
+<p class="muted">Prévia de teste: ainda não envia pedidos nem recebe pagamentos.</p>
+</section>
+</main>
+<footer>Quiosque Xodó Delivery · São Paulo - SP</footer>
+<script>
+const products=[
+ {id:1,name:'Picadinho de carne com legumes',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍲'},
+ {id:2,name:'Frango ao molho tradicional',desc:'Acompanha arroz, feijão e salada.',price:20,emoji:'🍗'},
+ {id:3,name:'Estrogonofe de frango tradicional',desc:'Acompanha arroz e batata palha. Sem feijão.',price:20,emoji:'🥘'}
+];
+const quantities={};
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('menu').innerHTML=products.map(p=>`<article class="item"><div class="pic">${p.emoji}</div><div class="info"><h2>${p.name}</h2><p>${p.desc}</p><div class="price">${brl(p.price)}</div></div><button onclick="add(${p.id})">Adicionar</button></article>`).join('');
+function add(id){quantities[id]=(quantities[id]||0)+1;renderCart()}
+function clearCart(){Object.keys(quantities).forEach(k=>delete quantities[k]);renderCart()}
+function renderCart(){
+ const chosen=products.filter(p=>quantities[p.id]);
+ document.getElementById('cart').innerHTML=chosen.length?chosen.map(p=>`<div class="cartline"><span>${quantities[p.id]} × ${p.name}</span><strong>${brl(quantities[p.id]*p.price)}</strong></div>`).join(''):'<div id="empty">Seu carrinho está vazio.</div>';
+ document.getElementById('total').textContent=brl(chosen.reduce((s,p)=>s+quantities[p.id]*p.price,0));
+}
+</script>
+</body></html>
